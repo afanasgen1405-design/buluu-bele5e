@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Бүлүү Бэлэҕэ. Продукты Вилюйского улуса, расписание завозов, голосование и предзаказ на самовывоз в Вилюйске.">
+  <title>Бүлүү Бэлэҕэ — продукты Вилюйского улуса</title>
+  <link rel="icon" href="/assets/mark.svg">
+  <link rel="preload" href="/assets/fonts/unbounded-cyrillic-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/img/valley.webp" as="image">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/theme.js"></script>
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body data-page="shop">
+  <a class="skip" href="#catalog">Перейти к товарам</a>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="/" aria-label="Бүлүү Бэлэҕэ"><img src="/assets/mark.svg" alt="" width="44" height="44">Бүлүү Бэлэҕэ</a>
+      <button class="location plain" data-action="pickup"><i data-icon="pin"></i>Вилюйск<i data-icon="down"></i></button>
+      <label class="search"><i data-icon="search"></i>
+        <input type="search" id="search" placeholder="Найти продукт или производителя" aria-label="Поиск по каталогу" maxlength="100">
+        <kbd>/</kbd>
+      </label>
+      <nav class="actions" aria-label="Покупки">
+        <button class="plain icon-btn" data-action="theme" aria-label="Сменить тему" title="Сменить тему"><i data-icon="moon"></i></button>
+        <button class="plain icon-btn" data-action="favorites" aria-label="Избранное" title="Избранное"><i data-icon="heart"></i><b id="favMark" hidden></b></button>
+        <button class="plain my-orders" data-action="orders" title="Мои брони" aria-label="Мои брони"><i data-icon="receipt"></i><span>Мои брони</span></button>
+        <button class="btn primary cart-btn" data-action="cart" aria-label="Открыть корзину"><i data-icon="basket"></i><span id="cartText">Корзина</span><b id="cartCount" hidden></b></button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="headline">
+      <img class="valley" src="/assets/img/valley.webp" alt="" fetchpriority="high">
+      <div class="hero-copy">
+        <h1 id="headline">Свежее из<br>Вилюйского улуса</h1>
+        <p>Продукты от местных фермеров и хозяйств</p>
+        <div class="hero-buttons">
+          <button class="btn primary" data-action="arrivals"><i data-icon="truck"></i>Живые завозы</button>
+          <button class="btn quota" data-action="quota"><i data-icon="people"></i>Народная квота</button>
+        </div>
+      </div>
+      <button class="nearest" data-action="arrivals" hidden id="nearest"></button>
+    </section>
+    <section id="catalog" aria-labelledby="catalogTitle">
+      <div class="row heading">
+        <h2 id="catalogTitle">Каталог <span class="count" id="total"></span></h2>
+        <div class="tools">
+          <label class="select"><i data-icon="pin"></i><select id="place" aria-label="Наслег"><option value="">Все наслеги</option></select><i data-icon="down"></i></label>
+          <label class="select sort"><i data-icon="sort"></i><select id="sort" aria-label="Сортировка">
+            <option value="default">По умолчанию</option><option value="cheaper">Сначала дешевле</option>
+            <option value="expensive">Сначала дороже</option><option value="popular">По спросу</option><option value="fresh">Сначала свежие</option>
+          </select><i data-icon="down"></i></label>
+          <button class="btn outline filters" data-action="filters" aria-label="Фильтры"><i data-icon="sliders"></i><span>Фильтры</span></button>
+        </div>
+      </div>
+      <nav id="categories" aria-label="Категории товаров" class="rail"></nav>
+      <div id="chips" class="chips"></div>
+      <div id="goods" class="grid" aria-busy="true"><div class="empty">Загружаем партии…</div></div>
+      <div id="connection" role="status" hidden></div>
+    </section>
+  </main>
+  <footer class="wrap foot">
+    <div><strong>Бүлүү Бэлэҕэ</strong><p>Вилюйский улус · Республика Саха (Якутия)</p></div>
+    <button class="plain" data-action="pickup">Условия самовывоза</button>
+    <a class="plain" href="/admin"><i data-icon="lock"></i>Кабинет</a>
+    <small>Демонстрационная витрина. Иллюстрации, цены, партии и пункт выдачи условные. Заказы не передаются хозяйствам.</small>
+  </footer>
+  <dialog id="panel" aria-labelledby="panelTitle"></dialog>
+  <div id="toast" role="status" hidden></div>
+  <noscript>Для работы витрины включите JavaScript.</noscript>
+</body>
+</html>
